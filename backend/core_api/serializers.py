@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Race
+from .models import Race, Result
 
 # serializers to show all data
 class RaceSerializer(serializers.ModelSerializer):
@@ -9,5 +9,5 @@ class RaceSerializer(serializers.ModelSerializer):
 
 class ResultSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Race
+        model = Result
         fields = "__all__"
