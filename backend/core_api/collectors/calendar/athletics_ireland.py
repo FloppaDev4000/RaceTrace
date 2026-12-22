@@ -27,7 +27,6 @@ class AthleticsIrelandCollector(Collector):
                 "title": title_el.get_text(strip=True) if title_el else "", # only if title element exists
                 "source_url": title_el.get("href", "") if title_el else "", # only if title element exists
                 "location": text(card, "div[class*='icon--map-pin'] span"),
-                "level": text(card, "span.pill"),
                 "source": self.source_name
             }
     
