@@ -26,7 +26,7 @@ class Result(models.Model):
 
     # source fields
     source = models.CharField(max_length=100, blank=True, default="")
-    url = models.URLField()
+    source_url = models.URLField()
 
     # raw scraped
     title = models.CharField(max_length=200, blank=True, default="")

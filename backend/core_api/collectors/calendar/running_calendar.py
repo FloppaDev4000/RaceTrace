@@ -1,6 +1,6 @@
 from bs4 import BeautifulSoup
 from core_api.collectors.collector import Collector
-from core_api.collectors.parsing import text
+from core_api.collectors.parsing import text, extract_distance
 from curl_cffi import requests
 
 class RunningCalendarCollector(Collector):
@@ -20,12 +20,14 @@ class RunningCalendarCollector(Collector):
     
             # get title element
             title_el = card.select_one(".calendar__event__link")
+            title_text = title_el.get_text(strip=True) if title_el else ""
     
             # get data for race
             row = {
-                "id": card.get("data-id", ""),
+                "source_id": card.get("data-id", ""),
                 "date_ran": text(card, ".dtstart"),
-                "title": title_el.get_text(strip=True) if title_el else "", # only if title element exists
+                "title": title_text, # only if title element exists
+                "distance": extract_distance(title_text), # empty if no distance or no title
                 "source_url": title_el.get("href", "") if title_el else "", # only if title element exists
                 "location": text(card, ".location"),
                 "source": self.source_name

@@ -3,6 +3,7 @@ from datetime import datetime
 from bs4 import BeautifulSoup
 import requests
 from core_api.collectors.collector import Collector
+from core_api.collectors.parsing import extract_distance
 
 class JustRunEventsCollector(Collector):
     url = "https://justrunsevents.ie/event-results"
@@ -28,13 +29,15 @@ class JustRunEventsCollector(Collector):
         for card in soup.select("div.styles_eventContainer__YEQVz"):
 
             title_el = card.select_one("div.styles_eventName__6PXOq")
+            title_text = title_el.getText(strip=True) if title_el else ""
             url_el = card.select_one("div.styles_resultsLink__lvq3k > a")
 
             row = {
                 "date_ran": card.select_one("div.styles_eventDateContainer__cfVp0").getText(strip=True),
-                "title": title_el.getText(strip=True) if title_el else "",
+                "title": title_text,
+                "distance": extract_distance(title_text),
                 "source": self.source_name,
-                "url": url_el.get("href", "")
+                "source_url": url_el.get("href", "")
             }
 
             (races if row["title"] else bad).append(row if row["title"] else card)

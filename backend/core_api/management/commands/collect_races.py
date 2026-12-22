@@ -29,11 +29,12 @@ class Command(BaseCommand):
         for r in races:
             _, created = Race.objects.update_or_create(
                 source=r["source"],
-                source_id=r["id"],
+                source_id=r["source_id"],
                 defaults={
                     "title": r["title"],
                     "date_ran": parsing.parse_date(r["date_ran"]),
                     "location": r["location"],
+                    "distance": r["distance"],
                     "source_url": r["source_url"],
                 },
             )

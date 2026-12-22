@@ -1,6 +1,6 @@
 from bs4 import BeautifulSoup
 from core_api.collectors.collector import Collector
-from core_api.collectors.parsing import text
+from core_api.collectors.parsing import text, extract_distance
 import requests
 
 class AthleticsIrelandCollector(Collector):
@@ -19,12 +19,14 @@ class AthleticsIrelandCollector(Collector):
     
             # get title element
             title_el = card.select_one(".font-semibold")
+            title_text = title_el.get_text(strip=True) if title_el else ""
     
             # get data for race
             row = {
-                "id": card.parent.get("data-fixture-id", ""),
+                "source_id": card.parent.get("data-fixture-id", ""),
                 "date_ran": text(card, "div[class*='icon--calendar'] span"),
-                "title": title_el.get_text(strip=True) if title_el else "", # only if title element exists
+                "title": title_text, # only if title element exists
+                "distance": extract_distance(title_text), # empty if no distance or no title
                 "source_url": title_el.get("href", "") if title_el else "", # only if title element exists
                 "location": text(card, "div[class*='icon--map-pin'] span"),
                 "source": self.source_name

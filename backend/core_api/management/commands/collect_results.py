@@ -33,9 +33,10 @@ class Command(BaseCommand):
             _, created = Result.objects.update_or_create(
                 source=r["source"],
                 title=r["title"],
-                url=r["url"],
+                source_url=r["source_url"],
                 defaults={
                     "date_ran": dateparser.parse(r["date_ran"]) if r["date_ran"] else None,
+                    "distance": r["distance"]
                 }
             )
 

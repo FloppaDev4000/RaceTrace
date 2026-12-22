@@ -3,6 +3,7 @@ from bs4 import BeautifulSoup
 import requests
 
 from core_api.collectors.collector import Collector
+from core_api.collectors.parsing import extract_distance
 
 class PopupRacesCollector(Collector):
     url = "https://www.popupraces.ie/race-status/finished/"
@@ -26,12 +27,14 @@ class PopupRacesCollector(Collector):
         for card in soup.select("section#results > article.card"):
             
             title_el = card.select_one("h1.entry-title > a")
+            title_text = title_el.get_text(strip=True) if title_el else ""
 
             row = {
                 "date_ran": card.select_one("div.mobile-date-old").getText(strip=True, separator=" ").split()[0], # to remove time value
-                "title": title_el.getText(strip=True) if title_el else "",
+                "title": title_text,
+                "distance": extract_distance(title_text),
                 "source": self.source_name,
-                "url": title_el.get("href", "") if title_el else ""
+                "source_url": title_el.get("href", "") if title_el else ""
             }
 
             (races if row["title"] else bad).append(row if row["title"] else card)
