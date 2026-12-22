@@ -5,12 +5,12 @@ from .models import Race, Result
 # register data models with relevant fields on admin view
 @admin.register(Race)
 class RaceAdmin(admin.ModelAdmin):
-    list_display = ("title", "dateRan", "location", "distanceKm", "source")
+    list_display = ("title", "date_ran", "location", "distance", "source")
     search_fields = ("title", "location")
-    list_filter = ("source", "dateRan")
+    list_filter = ("source", "date_ran")
     
 @admin.register(Result)
 class ResultAdmin(admin.ModelAdmin):
-    list_display = ("rawTitle", "rawDate", "race", "source")
-    search_fields = ("rawTitle", "source")
+    list_display = ("title", "date_ran", "distance", "source")
+    search_fields = ("title", "source")
     list_filter = ["source"]

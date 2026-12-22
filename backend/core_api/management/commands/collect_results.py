@@ -32,10 +32,10 @@ class Command(BaseCommand):
         for r in results:
             _, created = Result.objects.update_or_create(
                 source=r["source"],
-                rawTitle=r["rawTitle"],
+                title=r["title"],
                 url=r["url"],
                 defaults={
-                    "rawDate": dateparser.parse(r["rawDate"]) if r["rawDate"] else None,
+                    "date_ran": dateparser.parse(r["date_ran"]) if r["date_ran"] else None,
                 }
             )
 

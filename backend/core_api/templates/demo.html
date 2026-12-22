@@ -8,9 +8,9 @@
 {% for race in races %}
         <h3>{{ race.title }}</h3>
         <ul>
-            <li>date ran: {{ race.dateRan }}</li>
+            <li>date ran: {{ race.date_ran }}</li>
             <li>location: {{ race.location }}</li>
-            <li>distance: {{ race.distanceKm }}km</li>
+            <li>distance: {{ race.distance }}km</li>
             <li>src:      {{ race.sourceUrl }}</li>
         </ul>
     {% endfor %}

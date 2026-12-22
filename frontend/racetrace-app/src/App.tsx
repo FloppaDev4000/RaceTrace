@@ -32,10 +32,10 @@ class App extends Component {
           {this.state.details.map((detail: any) => (
             <>
               <h2>{detail.title}</h2>
-              <p>date ran: { detail.dateRan }</p>
+              <p>date ran: { detail.date_ran }</p>
               <p>location: { detail.location }</p>
-              <p>distance: { detail.distanceKm }km</p>
-              <p>src:      { detail.sourceUrl }</p>
+              <p>distance: { detail.distance }km</p>
+              <p>src:      { detail.source_url }</p>
             </>
             )
           )}

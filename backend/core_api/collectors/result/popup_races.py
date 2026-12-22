@@ -28,13 +28,13 @@ class PopupRacesCollector(Collector):
             title_el = card.select_one("h1.entry-title > a")
 
             row = {
-                "rawDate": card.select_one("div.mobile-date-old").getText(strip=True, separator=" ").split()[0], # to remove time value
-                "rawTitle": title_el.getText(strip=True) if title_el else "",
+                "date_ran": card.select_one("div.mobile-date-old").getText(strip=True, separator=" ").split()[0], # to remove time value
+                "title": title_el.getText(strip=True) if title_el else "",
                 "source": self.source_name,
                 "url": title_el.get("href", "") if title_el else ""
             }
 
-            (races if row["rawTitle"] else bad).append(row if row["rawTitle"] else card)
+            (races if row["title"] else bad).append(row if row["title"] else card)
 
     def fetch_parse_data(self):
         print("fetching data...")

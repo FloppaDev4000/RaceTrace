@@ -31,13 +31,13 @@ class JustRunEventsCollector(Collector):
             url_el = card.select_one("div.styles_resultsLink__lvq3k > a")
 
             row = {
-                "rawDate": card.select_one("div.styles_eventDateContainer__cfVp0").getText(strip=True),
-                "rawTitle": title_el.getText(strip=True) if title_el else "",
+                "date_ran": card.select_one("div.styles_eventDateContainer__cfVp0").getText(strip=True),
+                "title": title_el.getText(strip=True) if title_el else "",
                 "source": self.source_name,
                 "url": url_el.get("href", "")
             }
 
-            (races if row["rawTitle"] else bad).append(row if row["rawTitle"] else card)
+            (races if row["title"] else bad).append(row if row["title"] else card)
 
     def fetch_parse_data(self):
         
