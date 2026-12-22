@@ -1,4 +1,6 @@
 from django.db import models
+from django.core.validators import MaxValueValidator, MinValueValidator
+from django.db.models import Q
 
 class Race(models.Model):
     created = models.DateTimeField(auto_now_add=True)
@@ -42,8 +44,10 @@ class Match(models.Model):
     result = models.ForeignKey(Result, on_delete=models.CASCADE, related_name="match", null=True, blank=True)
 
     # for manual admin decisions
-    score = models.IntegerField()
-    explanation = models.CharField(max_length=100, blank=True, default="")
+    score = models.FloatField(
+        validators=[MinValueValidator(0.0), MaxValueValidator(1.0)]
+    )
+    score_explanation = models.CharField(max_length=100, blank=True, default="")
 
     class Status(models.TextChoices):
         PROPOSED = "proposed"
@@ -54,8 +58,14 @@ class Match(models.Model):
     decided_by = models.ForeignKey("auth.User", null=True, blank=True, on_delete=models.SET_NULL)
     decided_at = models.DateField(null=True, blank=True)
 
+    # CONSTRAINTS:
     # no 2 matches may connect same result to same race
+    # score MUST be between 0 and 1
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=["race", "result"], name="unique_match_pair")
+            models.UniqueConstraint(fields=["race", "result"], name="unique_match_pair"),
+            models.CheckConstraint(
+                condition=Q(score__gte=0.0) & Q(score__lte=1.0),
+                name="match_score_between_0_and_1",
+            ),
         ]
