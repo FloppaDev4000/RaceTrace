@@ -33,6 +33,7 @@ class Result(models.Model):
     # raw scraped
     title = models.CharField(max_length=200, blank=True, default="")
     date_ran = models.DateField(null=True, blank=True)
+    location = models.CharField(max_length=100, blank=True, default="")
     distance = models.CharField(max_length=100, blank=True, default="")
 
 
